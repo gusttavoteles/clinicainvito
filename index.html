@@ -317,10 +317,10 @@ const S=[
  ['c','Otoplastia e otomodelação','Correção de orelhas proeminentes, com cicatriz discreta atrás da orelha ou, em alguns casos, apenas com fios, sem corte.'],
  ['c','Lipo de papada HD','Remove gordura e excesso de pele do pescoço em um só procedimento, devolvendo contorno ao rosto.'],
 ];
-let cur='all';
+let cur='o';
 const tabs=$('#tabs'),list=$('#list');
-const drawTabs=()=>{tabs.innerHTML=[['all','Todos'],...Object.entries(AREA)].map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(v)}</button>`).join('')};
-const drawList=()=>{list.innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>cur==='all'||s[0]===cur).map(([[a,n,d],i])=>`<div class="svc" data-a="${a}"><button type="button" aria-expanded="false" aria-controls="b${i}"><h3>${esc(n)}</h3><span class="tag">${esc(AREA[a])}</span><span class="plus" aria-hidden="true">+</span></button><div class="body" id="b${i}"><div><p>${esc(d)}</p><a href="${wa('Olá! Gostaria de agendar uma avaliação de '+n+' na Clínica Invito.')}" target="_blank" rel="noopener">Agendar avaliação de ${esc(n.toLowerCase())} →</a></div></div></div>`).join('')};
+const drawTabs=()=>{tabs.innerHTML=Object.entries(AREA).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(v)}</button>`).join('')};
+const drawList=()=>{list.innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>s[0]===cur).map(([[a,n,d],i])=>`<div class="svc" data-a="${a}"><button type="button" aria-expanded="false" aria-controls="b${i}"><h3>${esc(n)}</h3><span class="tag">${esc(AREA[a])}</span><span class="plus" aria-hidden="true">+</span></button><div class="body" id="b${i}"><div><p>${esc(d)}</p><a href="${wa('Olá! Gostaria de agendar uma avaliação de '+n+' na Clínica Invito.')}" target="_blank" rel="noopener">Agendar avaliação de ${esc(n.toLowerCase())} →</a></div></div></div>`).join('')};
 tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;drawTabs();drawList()};
 list.onclick=e=>{const b=e.target.closest('.svc>button');if(!b)return;const s=b.parentElement,o=!s.classList.contains('open');list.querySelectorAll('.svc.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){s.classList.add('open');b.setAttribute('aria-expanded','true')}};
 drawTabs();drawList();
